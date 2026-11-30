@@ -1,59 +1,48 @@
-# CLAUDE.md — `< nom du projet >`
+# CLAUDE.md — space-agent
 
-> **CE FICHIER N'EST PAS ENCORE ÉCRIT.** Il arrive avec la couche et ne dit rien
-> de ce projet. Le remplir est la première chose à faire après l'adoption :
-> lancer `create-rules`, qui le dérive du **code réel** plutôt que des
-> intentions.
->
-> Tant que les `< >` sont là, ce fichier ment par omission — et il est chargé à
-> chaque session.
+Space Agent (Node.js), cadre d'agents dont le homelab se sert comme moteur **et**
+interface du tableau de bord Agentic OS (`agent.homelab`). C'est un fork : le
+code vient en majorité de l'amont.
 
-`< Une phrase : ce que ce service ou cette application fait, et pour qui. >`
+## Les instructions du projet sont dans `AGENTS.md`
 
-`< La pile : langage, version, framework, où ça tourne. >`
+Ce dépôt suit le cadre DOX : `AGENTS.md` à la racine, et un `AGENTS.md` par
+sous-arbre, qui font contrat pour leur dossier. **Avant toute modification**,
+lire la chaîne des `AGENTS.md` de la racine jusqu'au fichier visé, et les mettre
+à jour après (`AGENTS.md`, sections « Read Before Editing » et « Update After
+Editing »). Ce fichier-ci ne les recopie pas : il n'ajoute que ce qui est propre
+au homelab.
 
-## Ce que ce dépôt contient réellement
+## Le clone de vm106 EST la production
 
-`< La section qui compte le plus, et la seule que personne d'autre n'écrira. >`
+- Le service `space-agent` (unité versionnée dans homelab-os :
+  `agentic-os/space-agent.service`) lance `node space.js supervise` avec pour
+  répertoire de travail **`/opt/vm106/space-agent-src`**. Ce qui est servi est
+  l'arbre de travail de ce clone, y compris ce qui n'est pas commité.
+- Une modification non commitée dans ce clone est donc en production **et**
+  à la merci d'un re-clonage : le playbook vm106 de homelab-os efface et
+  re-clone le dossier s'il le juge cassé. Tout changement passe par une
+  branche et une PR ; le clone ne fait que suivre `main`.
+- Écoute : `0.0.0.0:3010`. Secrets par `/run/secrets/space-agent.env`
+  (Vault). Aucune valeur dans ce dépôt.
+- `supervisor/` contient les copies de publication que le superviseur crée à
+  l'exécution : jamais du source.
 
-`< Décrire ce qui EXISTE, pas ce que le README annonce. Si la moitié de ce qui
-est promis n'est pas codée, le dire ici — sinon chaque session planifiera
-« autour » de fonctions absentes, et découvrira le vide à l'implémentation. >`
+## Règles
 
-`< Nommer les fichiers avec leur rôle : `chemin:ligne` est cliquable. >`
+- Méthode : `Guidelines/DEV_WORKFLOW.md`. Branche, PR sur Gitea
+  (`guibz/space-agent`), approbation de Stéphane. Après merge : mettre le clone
+  de vm106 à jour et redémarrer `space-agent` ; mesure R2 sur
+  `agent.homelab`.
+- Les changements propres au homelab restent petits et localisés, pour que la
+  synchronisation avec l'amont reste possible.
+- Tests : `tests/` (fichiers `*_test.mjs`, banc de composants, évaluations de
+  modèles). Pas de script `npm test` dans `package.json` : lancer le test visé
+  par `node`.
 
-## Structure
+## Défaut connu, à corriger (sécurité)
 
-| Chemin | Rôle |
-|---|---|
-| `< fichier >` | `< ce qu'il fait >` |
-
-## Comment ça tourne
-
-`< La commande, le port, les dépendances externes. Le détail complet vit dans
-`.claude/skills/init-project/` — ne pas le recopier ici. >`
-
-## Règles dures
-
-`< Ce qu'on ne fait jamais dans ce dépôt. Chaque ligne doit être vérifiable et
-avoir une conséquence nommée : une règle sans conséquence ne sera pas suivie. >`
-
-- Aucune valeur de secret dans le dépôt.
-- `< Les versions épinglées, et pourquoi les relever demande une vérification. >`
-- `< Ce qui casse silencieusement si on l'ignore. >`
-
-## Ce qui manque, et qu'il faut savoir avant de planifier
-
-`< Les absences connues : pas de tests, pas de migrations, une dépendance non
-configurée. Les taire ferait perdre une session à chaque nouvelle arrivée. >`
-
-## La méthode
-
-Elle vit dans ce dépôt, et nulle part ailleurs :
-
-| | |
-|---|---|
-| La boucle, les portes, les conventions | `Guidelines/DEV_WORKFLOW.md` |
-| Les principes de codage | `Guidelines/AI_GUIDELINES.md` |
-| Ce qui vaut « vérifié » ici | `.claude/skills/validate/SKILL.md` |
-| Le contexte chargé à la demande | `.claude/context/` |
+L'unité du service le dit elle-même : Space Agent écoute sur toutes les
+interfaces, avec un terminal local non isolé, donc un accès complet à l'hôte, et
+il est exposé par Traefik et Tailscale. Le durcissement prévu (terminal en
+conteneur, règle UFW restrictive) n'est pas fait.
