@@ -20,3 +20,6 @@ server/data/*
 !server/data/.gitignore
 csr.csr
 key.pem
+
+# Copies de publication que le superviseur crée à l exécution : jamais du source.
+supervisor/
