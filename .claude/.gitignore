@@ -1,0 +1,4 @@
+# Tool-call journal and verification markers: local to a session, never shared.
+# This file travels WITH the layer, so an adopting project inherits the rule
+# without having to know it exists.
+logs/
