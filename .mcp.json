@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "Configuration MCP d'un projet de ce homelab.",
+    "Adapter le chemin filesystem au projet apres make new-project."
+  ],
+  "mcpServers": {
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    },
+    "fetch": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    }
+  }
+}
