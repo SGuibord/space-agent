@@ -1,0 +1,52 @@
+name: Story
+about: Un besoin d'utilisateur, à découper en tâches.
+labels: ["type/story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Une story dit **pour qui**, **quoi** et **afin de quoi**. Elle porte tout son contexte : un agent doit pouvoir la découper sans deviner.
+    visible: [form]
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+      description: « Pour <qui>, <quoi>, afin de <valeur> ».
+      placeholder: Pour …, … afin de …
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: Une liste à cocher. Chaque critère est vérifiable par quelqu'un d'autre que l'auteur (« étant donné… quand… alors… » si utile).
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: hors-perimetre
+    attributes:
+      label: Hors périmètre
+      description: Ce que cette story ne fait pas.
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Touche une interface
+      options:
+        - non
+        - oui
+    validations:
+      required: true
+  - type: textarea
+    id: visuel
+    attributes:
+      label: Visuel attendu
+      description: Obligatoire si la story touche une interface. Une pièce jointe de ce billet ou un fichier du dépôt (docs/maquettes/), jamais un lien externe.
+  - type: input
+    id: plan
+    attributes:
+      label: PRD ou plan
+      description: Le lien vers le PRD ou le plan, si besoin.
