@@ -1,0 +1,3 @@
+# Les formulaires sont proposés en premier ; le billet libre reste possible.
+# Un billet libre ou créé par l'API est rattrapé par le contrôle du DoR (§3.2).
+blank_issues_enabled: true
