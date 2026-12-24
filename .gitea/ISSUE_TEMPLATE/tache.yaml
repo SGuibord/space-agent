@@ -1,0 +1,54 @@
+name: Tâche
+about: Une partie d'une story, qui tient dans une PR relisible.
+labels: ["type/tache"]
+body:
+  - type: input
+    id: story
+    attributes:
+      label: Story
+      description: Le numéro de la story à laquelle cette tâche appartient (#…).
+      placeholder: "#"
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: Une liste à cocher. Chaque critère est vérifiable par quelqu'un d'autre que l'auteur.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: textarea
+    id: hors-perimetre
+    attributes:
+      label: Hors périmètre
+    validations:
+      required: true
+  - type: dropdown
+    id: profondeur
+    attributes:
+      label: Profondeur de vérification
+      description: Selon le rayon d'impact. « Sans objet » seulement pour une tâche de contenu ou une tâche triviale.
+      options:
+        - légère
+        - normale
+        - profonde
+        - sans objet
+    validations:
+      required: true
+  - type: textarea
+    id: preuves
+    attributes:
+      label: Preuves attendues
+      description: Ce que la tâche produira pour prouver chaque critère (sortie de commande, capture, requête).
+  - type: textarea
+    id: dependances
+    attributes:
+      label: Dépendances
+      description: « bloque #… », « dépend de #… ».
+  - type: textarea
+    id: visuel
+    attributes:
+      label: Visuel attendu
+      description: Facultatif. Une pièce jointe de ce billet ou un fichier du dépôt, jamais un lien externe.
