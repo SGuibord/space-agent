@@ -1,0 +1,41 @@
+name: Correctif
+about: Un défaut à corriger.
+labels: ["type/correctif"]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+      description: Ce qui se passe, et ce qui était attendu.
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      description: Le défaut ne revient pas, et un test le prouve.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: dropdown
+    id: profondeur
+    attributes:
+      label: Profondeur de vérification
+      options:
+        - légère
+        - normale
+        - profonde
+    validations:
+      required: true
+  - type: textarea
+    id: preuves
+    attributes:
+      label: Preuves attendues
+    validations:
+      required: true
+  - type: textarea
+    id: visuel
+    attributes:
+      label: Visuel attendu
+      description: Une capture du défaut, si elle aide. Une pièce jointe de ce billet, jamais un lien externe.
