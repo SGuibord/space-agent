@@ -1,0 +1,13 @@
+# CI de space-agent — la QA du moteur (.dev-auto/qa.sh), à chaque push et PR.
+# Son statut (ci/woodpecker/pr/woodpecker) est exigé par la porte de fusion en P1.
+when:
+  - event: [push, pull_request]
+
+steps:
+  - name: qa
+    image: node:22-slim
+    commands:
+      # Les images légères n'ont pas git ; des tests lisent les fichiers suivis.
+      - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null
+      - git config --global --add safe.directory "$CI_WORKSPACE"
+      - bash .dev-auto/qa.sh .

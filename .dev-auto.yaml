@@ -1,0 +1,16 @@
+# Développement automatisé — lu par le moteur dev-auto (homelab-os,
+# vm106/dev-auto/README.md). Lu depuis main seulement ; zone toujours réservée.
+#
+# Palier P1 : le moteur juge, la porte de fusion approuve pour bob-qa hors zones réservées,
+# puis fusionne. Écrit par scripts/brancher-moteur.py de homelab-os ; à ajuster au projet.
+qa: .dev-auto/qa.sh
+consignes: .dev-auto/consignes.md
+modele_auteur: opencode-zen/glm-5.3
+modele_relecteur: sonnet
+max_tours: 2
+fusion: humaine
+# En plus des zones du moteur (.dev-auto*, CLAUDE.md, AGENTS.md, opencode.json, .claude/,
+# Guidelines/, .woodpecker*, MISSION.md) : ce qu'une PR automatique ne fusionne jamais seule.
+zones_reservees: [package.json, package-lock.json]
+boucle: true
+dor: true
